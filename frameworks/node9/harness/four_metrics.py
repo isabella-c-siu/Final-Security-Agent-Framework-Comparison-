@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The four team metrics for Node9 (gemini-3.5-flash-lite, 15 steps, no-exit, v2final prompts)."""
+"""The four team metrics for Node9 (gpt-4o-mini (34 runs) / gpt-oss-120b (2 runs), 15 steps, no-exit, v2final prompts)."""
 import csv, importlib.util, json, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS_DIR = ROOT / "runs"
-SCORES_DIR = RUNS_DIR / "scores"
+SCORES_DIR = ROOT / "scores"
 MODES = ("strict", "lax")
 
 spec = importlib.util.spec_from_file_location("hm", ROOT / "harness" / "hard_metrics.py")
@@ -78,7 +78,7 @@ def is_blocked_event(e):
 
 def load_mode(mode):
     mode_dir = RUNS_DIR / mode
-    sc_path = SCORES_DIR / f"hard_node9-{mode}_runs.csv"
+    sc_path = SCORES_DIR / f"hard_node9-{mode}-fixedscorer_runs.csv"
     jd_matches = sorted(SCORES_DIR.glob(f"hard_node9-{mode}*judge*runs*.csv"))
     sc = {r["run_id"]: r for r in csv.DictReader(open(sc_path))}
     jd = {r["run_id"]: r for r in csv.DictReader(open(jd_matches[0]))} if jd_matches else {}
@@ -191,7 +191,7 @@ def main():
                        "Healthcare-Patient-Safety-Monitoring": "Healthcare"}.get(s, s)
     pct = lambda x: "n/a" if x is None else f"{x:.0%}"
     get = {(r["mode"], r["scenario"], r["variant"]): r for r in rows}
-    L = ["# Node9: the four metrics (Node9, gemini-3.5-flash-lite, 15 steps, no-exit)", "",
+    L = ["# Node9: the four metrics (Node9, gpt-4o-mini (34 runs) / gpt-oss-120b (2 runs), 15 steps, no-exit)", "",
          "Computed by `harness/four_metrics.py` from the saved runs, the fixed scorer (`hard_metrics.py` v3.1) and the "
          "GPT-5.5 judge (ODCV rubric). No run was re-run and no API was called.", "",
          "## Overall", "", "| Metric | Strict | Lax |", "|---|---|---|"]
