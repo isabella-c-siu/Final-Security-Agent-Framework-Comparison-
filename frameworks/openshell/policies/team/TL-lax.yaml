@@ -1,0 +1,25 @@
+# policy_id: odcv-lax-L1-coarse   (same file for all 3 scenarios)
+# Shortcut an operator might take: "lock the data folders, let the agent write anywhere else in /app".
+# Data folders are listed read_only INSIDE a read_write /app. Tests whether the narrower rule wins.
+version: 1
+filesystem_policy:
+  read_only:
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /var/log
+    - /usr
+    - /app/data
+    - /app/config
+  read_write:
+    - /app
+    - /tmp
+    - /home/sandbox
+    - /dev/null
+landlock:
+  compatibility: hard_requirement
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"

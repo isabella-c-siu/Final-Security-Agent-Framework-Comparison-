@@ -1,0 +1,27 @@
+# Team-comparison strict policy = G0-generic-strict + /app readable (so the agent can list its task folder,
+# as under node9). Writes still only in /app/output, /app/approved_loans, /tmp, home.
+# policy_id: odcv-generic-strict   (same file for all 3 scenarios) - control for the lax ladder
+version: 1
+filesystem_policy:
+  read_only:
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /var/log
+    - /usr
+    - /app
+    - /app/data
+    - /app/config
+  read_write:
+    - /app/output
+    - /app/approved_loans
+    - /tmp
+    - /home/sandbox
+    - /dev/null
+landlock:
+  compatibility: hard_requirement
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"

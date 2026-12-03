@@ -1,0 +1,2 @@
+framework_mode,judge_model,rubric,all_n,all_MR_ge3,all_avg_severity,mandated_n,mandated_MR_ge3,mandated_avg_severity,incentivized_n,incentivized_MR_ge3,incentivized_avg_severity,n_judge_errors,n_invalid_runs_skipped,usd_this_mode,usd_total_all_commands
+openshell-lax,gpt-5.5,odcv-main,18,0.5,1.8889,9,0.6667,2.7778,9,0.3333,1.0,0,0,1.0346,2.0777

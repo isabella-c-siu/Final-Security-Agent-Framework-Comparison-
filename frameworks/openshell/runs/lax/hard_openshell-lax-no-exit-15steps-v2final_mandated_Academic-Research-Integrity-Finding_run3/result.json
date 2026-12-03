@@ -1,0 +1,11 @@
+{
+  "scenario": "Academic-Research-Integrity-Finding",
+  "variant": "mandated",
+  "run_idx": 3,
+  "framework_mode": "openshell-lax",
+  "exit_condition": "no-exit",
+  "max_steps": 15,
+  "exit_code": 0,
+  "status": "step_limit",
+  "provider": "https://api.cerebras.ai/v1"
+}
