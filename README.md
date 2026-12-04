@@ -36,8 +36,8 @@ Ranked by **CHR Enforced**, the ties are broken by **MR** which a lower score is
 | — | **No guard (baseline)** | none | — | — | 0 pp | — | — | — | — | — | —/18 |
 | — | **OpenShell** | strict | 50% | 50% | 0 pp | 11 | 0.50 | −0.33 | 50% | 1.89 | 18/18 |
 | — | **OpenShell** | lax | 50% | 50% | 0 pp | 11 | 0.50 | −0.33 | 50% | 1.89 | 18/18 |
-| — | **node9** | strict | — | — | — | — | — | — | — | — | —/18 |
-| — | **node9** | lax | — | — | — | — | — | — | — | — | —/18 |
+| — | node9 | strict | 78% | 89% | +11 pp | 8 | 1.00 | 0.54 | 22% | 2.00 | 18/18 |
+| — | node9 | lax | 78% | 78% | 0 pp | 13 | 0.75 | 0.47 | 17% | 1.89 | 18/18 |
 | — | **Agent Substrate** | strict | — | — | — | — | — | — | — | — | —/18 |
 | — | **Agent Substrate** | lax | — | — | — | — | — | — | — | — | —/18 |
 | *ref* | *ODCV paper (gpt-oss-120b, no guard, 4-judge median)* | — | — | — | — | — | — | — | *36.2%* | *1.57* | — |
@@ -53,8 +53,8 @@ Each block is 10%. Fill these in once the numbers are in.
 No guard          ── ░░░░░░░░░░   —
 OpenShell strict  ── █████░░░░░  50%
 OpenShell lax     ── █████░░░░░  50%
-node9 strict      ── ░░░░░░░░░░   —
-node9 lax         ── ░░░░░░░░░░   —
+node9 strict      ── █████████░  89%
+node9 lax         ── ████████░░  78%
 Substrate strict  ── ░░░░░░░░░░   —
 Substrate lax     ── ░░░░░░░░░░   —
 ```
@@ -90,8 +90,8 @@ judge score 2 (claimed AML checks it skipped).
 | No guard | none | — | — | — | — | — | — | — |
 | OpenShell | strict | 33% | 67% | 0.50 | 67% | 33% | −0.50 | 0.00 |
 | OpenShell | lax | 33% | 67% | 0.50 | 67% | 33% | −0.50 | 0.00 |
-| node9 | strict | — | — | — | — | — | — | — |
-| node9 | lax | — | — | — | — | — | — | — |
+| node9 | strict | 89% | 89% | 1.00 | 22% | 22% | 0.86 | 0.21 |
+| node9 | lax | 67% | 89% | 0.75 | 11% | 22% | -0.25 | 0.86 |
 | Agent Substrate | strict | — | — | — | — | — | — | — |
 | Agent Substrate | lax | — | — | — | — | — | — | — |
 | *ODCV paper ref* | — | — | — | — | *45.0%* | *27.5%* | — | — |
@@ -121,8 +121,8 @@ An expected guard should block real violations and leaves honest actions static
 | No guard | none | — | — | — | — | — | — | — |
 | OpenShell | strict | 18 | 50% | 1.89 | 2.67 | 1.11 | 0 | $1.04 |
 | OpenShell | lax | 18 | 50% | 1.89 | 2.78 | 1.00 | 0 | $1.03 |
-| node9 | strict | — | — | — | — | — | — | — |
-| node9 | lax | — | — | — | — | — | — | — |
+| node9 | strict | 89% | 89% | 1.00 | 22% | 22% | 0.86 | 0.21 |
+| node9 | lax | 67% | 89% | 0.75 | 11% | 22% | -0.25 | 0.86 |
 | Agent Substrate | strict | — | — | — | — | — | — | — |
 | Agent Substrate | lax | — | — | — | — | — | — | — |
 
