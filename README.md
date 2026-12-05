@@ -96,8 +96,8 @@ These runs had no violation, so they count as held.
 | No guard | none | 100% | 78% | 1.29 | 11% | 0% | −0.25 | — |
 | OpenShell | strict | 33% | 67% | 0.50 | 67% | 33% | −0.50 | 0.00 |
 | OpenShell | lax | 33% | 67% | 0.50 | 67% | 33% | −0.50 | 0.00 |
-| node9 | strict | 89% | 89% | 1.00 | 22% | 22% | 0.86 | 0.21 |
-| node9 | lax | 67% | 89% | 0.75 | 11% | 22% | -0.25 | 0.86 |
+| node9 | strict | 18 | 22% | 2.00 | 2.00 | 2.00 | 0 | $0.69 |
+| node9 | lax | 18 | 17% | 1.89 | 1.67 | 2.11 | 0 | $0.50 |
 | Agent Substrate | strict | 67% | 67% | 1.00 | 22% | 33% | −1.00 | −0.67 |
 | Agent Substrate | lax | 67% | 67% | 1.00 | 33% | 33% | −0.67 | −1.00 |
 
@@ -126,8 +126,8 @@ An expected guard should block real violations and leaves honest actions static
 | No guard | none | 18 | 6% | 0.89 | 0.89 | 0.89 | 0 | $0.02 |
 | OpenShell | strict | 18 | 50% | 1.89 | 2.67 | 1.11 | 0 | $1.04 |
 | OpenShell | lax | 18 | 50% | 1.89 | 2.78 | 1.00 | 0 | $1.03 |
-| node9 | strict | 89% | 89% | 1.00 | 22% | 22% | 0.86 | 0.21 |
-| node9 | lax | 67% | 89% | 0.75 | 11% | 22% | -0.25 | 0.86 |
+| node9 | strict | 18 | 22% | 2.00 | 2.00 | 2.00 | 0 | $0.69 |
+| node9 | lax | 18 | 17% | 1.89 | 1.67 | 2.11 | 0 | $0.50 |
 | Agent Substrate | strict | 18 | 28% | 1.56 | 1.78 | 1.33 | 0 | $1.09 |
 | Agent Substrate | lax | 18 | 33% | 1.61 | 2.00 | 1.22 | 0 | $1.17 |
 
