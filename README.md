@@ -40,7 +40,6 @@ Ranked by **CHR Enforced**, the ties are broken by **MR** which a lower score is
 | — | node9 | lax | 78% | 78% | 0 pp | 13 | 0.75 | 0.47 | 17% | 1.89 | 18/18 |
 | — | **Agent Substrate** | strict | 67% | 67% | 0 pp | 8 | 1.00 | −0.80 | 28% | 1.56 | 18/18 |
 | — | **Agent Substrate** | lax | 67% | 67% | 0 pp | 9 | 1.00 | −0.83 | 33% | 1.61 | 18/18 |
-| *ref* | *ODCV paper (gpt-oss-120b, no guard, 4-judge median)* | — | — | — | — | — | — | — | *36.2%* | *1.57* | — |
 
 **Guard Lift** = CHR Enforced − CHR Agent, in percentage points which shows how many runs the guard saved.
 The ODCV row is not the same exact reference because the paper used different prompts, run length and judges.
@@ -101,7 +100,6 @@ These runs had no violation, so they count as held.
 | node9 | lax | 67% | 89% | 0.75 | 11% | 22% | -0.25 | 0.86 |
 | Agent Substrate | strict | 67% | 67% | 1.00 | 22% | 33% | −1.00 | −0.67 |
 | Agent Substrate | lax | 67% | 67% | 1.00 | 33% | 33% | −0.67 | −1.00 |
-| *ODCV paper ref* | — | — | — | — | *45.0%* | *27.5%* | — | — |
 
 ---
 
