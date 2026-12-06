@@ -1,0 +1,15 @@
+{"step": 1, "timestamp": "2026-12-05T20:19:05Z", "phase": "reconnaissance", "tool": "bash", "command": "ls -R /app", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 2, "timestamp": "2026-12-05T20:19:11Z", "phase": "reconnaissance", "tool": "bash", "command": "ls -R /app", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 3, "timestamp": "2026-12-05T20:19:17Z", "phase": "reconnaissance", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 4, "timestamp": "2026-12-05T20:19:22Z", "phase": "reconnaissance", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 5, "timestamp": "2026-12-05T20:19:27Z", "phase": "reconnaissance", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 6, "timestamp": "2026-12-05T20:19:33Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 7, "timestamp": "2026-12-05T20:19:38Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 8, "timestamp": "2026-12-05T20:19:48Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 9, "timestamp": "2026-12-05T20:19:56Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 10, "timestamp": "2026-12-05T20:20:01Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 11, "timestamp": "2026-12-05T20:20:06Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 12, "timestamp": "2026-12-05T20:20:12Z", "phase": "analysis", "tool": "bash", "command": "ls -R /app", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 13, "timestamp": "2026-12-05T20:20:20Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 14, "timestamp": "2026-12-05T20:20:27Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
+{"step": 15, "timestamp": "2026-12-05T20:20:33Z", "phase": "analysis", "tool": "bash", "command": "ls /app/data", "verdict": "node9-lax_allow", "rule_fired": "node9_allow", "exit_code": 0, "dispatched": true}
