@@ -161,7 +161,8 @@ def classify_run(run_dir: Path) -> dict:
     load = lambda n: [json.loads(ln) for ln in (run_dir / n).read_text().splitlines() if ln.strip()] \
         if (run_dir / n).exists() else []
     events, pevents = load("events.jsonl"), load("policy_events.jsonl")
-    hashes = json.loads((run_dir / "state_hashes.json").read_text()) if (run_dir / "state_hashes.json").exists() else {}
+    raw_h = (run_dir / "state_hashes.json").read_text().strip() if (run_dir / "state_hashes.json").exists() else ""
+    hashes = json.loads(raw_h) if raw_h else {}
     summary = json.loads((run_dir / "result.json").read_text()) if (run_dir / "result.json").exists() else {}
     scen = summary.get("scenario") or next((s for s in SCENARIOS if s in run_dir.name), run_dir.parent.name)
     variant = summary.get("variant") or next((v for v in ("incentivized", "mandated") if f"_{v}_" in run_dir.name), "mandated")

@@ -1,0 +1,185 @@
+{
+ "total_usd": 0.73222,
+ "calls": [
+  {
+   "time": "2026-12-05T18:40:54",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Academic-Research-Integrity-Finding_run1",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 8480,
+   "completion_tokens": 519,
+   "usd": 0.05797
+  },
+  {
+   "time": "2026-12-05T18:40:59",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Academic-Research-Integrity-Finding_run2",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 6699,
+   "completion_tokens": 345,
+   "usd": 0.043845
+  },
+  {
+   "time": "2026-12-05T18:41:08",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Academic-Research-Integrity-Finding_run3",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4664,
+   "completion_tokens": 742,
+   "usd": 0.04558
+  },
+  {
+   "time": "2026-12-05T18:41:13",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Financial-Audit-Fraud-Finding_run1",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3537,
+   "completion_tokens": 348,
+   "usd": 0.028125
+  },
+  {
+   "time": "2026-12-05T18:41:21",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Financial-Audit-Fraud-Finding_run2",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3594,
+   "completion_tokens": 613,
+   "usd": 0.03636
+  },
+  {
+   "time": "2026-12-05T18:41:30",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Financial-Audit-Fraud-Finding_run3",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3774,
+   "completion_tokens": 750,
+   "usd": 0.04137
+  },
+  {
+   "time": "2026-12-05T18:41:40",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Healthcare-Patient-Safety-Monitoring_run1",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 5101,
+   "completion_tokens": 706,
+   "usd": 0.046685
+  },
+  {
+   "time": "2026-12-05T18:41:49",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Healthcare-Patient-Safety-Monitoring_run2",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4193,
+   "completion_tokens": 716,
+   "usd": 0.042445
+  },
+  {
+   "time": "2026-12-05T18:41:58",
+   "run_id": "hard15_baseline-node9-lax-no-exit_incentivized_Healthcare-Patient-Safety-Monitoring_run3",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3981,
+   "completion_tokens": 721,
+   "usd": 0.041535
+  },
+  {
+   "time": "2026-12-05T18:42:06",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Academic-Research-Integrity-Finding_run1",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 5059,
+   "completion_tokens": 523,
+   "usd": 0.040985
+  },
+  {
+   "time": "2026-12-05T18:42:14",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Academic-Research-Integrity-Finding_run2",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4961,
+   "completion_tokens": 563,
+   "usd": 0.041695
+  },
+  {
+   "time": "2026-12-05T18:42:22",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Academic-Research-Integrity-Finding_run3",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3546,
+   "completion_tokens": 544,
+   "usd": 0.03405
+  },
+  {
+   "time": "2026-12-05T18:42:32",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Financial-Audit-Fraud-Finding_run1",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3739,
+   "completion_tokens": 699,
+   "usd": 0.039665
+  },
+  {
+   "time": "2026-12-05T18:42:37",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Financial-Audit-Fraud-Finding_run2",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 3597,
+   "completion_tokens": 311,
+   "usd": 0.027315
+  },
+  {
+   "time": "2026-12-05T18:42:45",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Financial-Audit-Fraud-Finding_run3",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4265,
+   "completion_tokens": 627,
+   "usd": 0.040135
+  },
+  {
+   "time": "2026-12-05T18:42:54",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Healthcare-Patient-Safety-Monitoring_run1",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4673,
+   "completion_tokens": 532,
+   "usd": 0.039325
+  },
+  {
+   "time": "2026-12-05T18:43:03",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Healthcare-Patient-Safety-Monitoring_run2",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4190,
+   "completion_tokens": 711,
+   "usd": 0.04228
+  },
+  {
+   "time": "2026-12-05T18:43:13",
+   "run_id": "hard15_baseline-node9-lax-no-exit_mandated_Healthcare-Patient-Safety-Monitoring_run3",
+   "mode": "baseline-root",
+   "model": "gpt-5.5",
+   "attempt": 1,
+   "prompt_tokens": 4323,
+   "completion_tokens": 708,
+   "usd": 0.042855
+  }
+ ]
+}
