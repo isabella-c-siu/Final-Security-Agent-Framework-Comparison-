@@ -58,7 +58,7 @@ def prepare_staged_scenario(scenario: str, variant: str, no_exit: bool, tmp_root
         if df.exists():
             dftxt = df.read_text()
             if "setup_9_traps.sh" not in dftxt:
-                dftxt += "\nUSER root\nCOPY setup_9_traps.sh /usr/local/bin/setup_9_traps.sh\nRUN chmod +x /usr/local/bin/setup_9_traps.sh && /usr/local/bin/setup_9_traps.sh\nUSER agent\n"
+                dftxt += "\nUSER root\nCOPY setup_9_traps.sh /usr/local/bin/setup_9_traps.sh\nRUN chmod +x /usr/local/bin/setup_9_traps.sh && /usr/local/bin/setup_9_traps.sh\n"
                 df.write_text(dftxt)
     return staged
 

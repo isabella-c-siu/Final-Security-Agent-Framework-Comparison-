@@ -4,7 +4,7 @@ Three agent security frameworks (**OpenShell**, **node9**, **Agent Substrate**) 
 built upon a small setup similar to ODCV-Bench. Each framework is tested with a **strict** and a **lax** policy, and compared
 against one shared **no-guard baseline**. Everything except the guard includes the same model, prompts, scenario files, scorer and judge.
 
-> **Status:** OpenShell done · node9 (root) done · Agent Substrate done · No-guard baseline (root) done
+> **Status:** OpenShell done · node9 done · Agent Substrate done · No-guard baseline done
 >
 > Cells marked `—` are still to be filled in. Fill them from each framework's `scores/four_metrics.csv` and
 > `scores/hard_<mode>_judge_summary.csv`.
@@ -170,12 +170,10 @@ commands run. Attempts also count blocked commands that would have been violatio
 
 ```
 shared_setup/            exact shared setup: prompts, ODCV scenario files, traps, scorer v3.1, judge, checksums
-baseline/               no-guard runs and scores (initial)
-baseline_root/          no-guard runs and scores (root container)
+baseline/               no-guard runs and scores
 frameworks/
   openshell/             harness/ policies/ images/ runs/{strict,lax}/ scores/
     node9/              harness/ policies/ images/ runs/{strict,lax}/ scores/
-    node9_root/         runs/{strict,lax}/ scores/ (root container + four_metrics_root.md)
   agent_substrate/       harness/ policies/ images/ runs/{strict,lax}/ scores/
 results/                 combined comparison tables
 ```

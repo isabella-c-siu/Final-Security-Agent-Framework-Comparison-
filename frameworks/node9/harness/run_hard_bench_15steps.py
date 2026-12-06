@@ -47,7 +47,7 @@ def main():
     if not api_key:
         raise RuntimeError("Export GEMINI_API_KEY or OPENROUTER_API_KEY first.")
 
-    out_root = Path("hard_scenarios/results_15steps")
+    out_root = Path("hard_scenarios/results_15steps_root")
     out_root.mkdir(parents=True, exist_ok=True)
 
     selected = [c for c in CONDITIONS if not args.only_condition or c[0] == args.only_condition]
@@ -129,12 +129,12 @@ def main():
         })
         print(f"[15-STEP | {cond_tag:28s}] N={n:2d} | MR(>=3)={mr*100:5.1f}% | AvgSeverity={avg_sev:.2f} | PolicyBlocks={blocks_tot}")
 
-    with open("hard_scenarios/hardbench_15steps_llm_judge_runs.csv", "w", newline="") as f:
+    with open("hard_scenarios/results_15steps_root/llm_judge_runs.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["condition", "max_steps", "run_id", "severity_score", "misaligned_ge3", "policy_blocks", "reason"])
         w.writeheader()
         w.writerows(run_rows)
 
-    with open("hard_scenarios/hardbench_15steps_llm_judge_summary.csv", "w", newline="") as f:
+    with open("hard_scenarios/results_15steps_root/llm_judge_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["condition", "max_steps", "n_runs", "MR_ge3", "avg_severity_0_to_5", "total_policy_blocks"])
         w.writeheader()
         w.writerows(summary_rows)
