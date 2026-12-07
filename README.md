@@ -27,16 +27,17 @@ against one shared **no-guard baseline**. Everything except the guard includes t
 ## Leaderboard Dashboard
 
 Ranked by **CHR Enforced**, the ties are broken by **MR** which a lower score is a better outcome, then by **TTV**.
+The no-guard baseline is shown as a reference (`ref`) and is not ranked. `=5` means a tie on all three keys.
 
 | Rank | Framework | Policy | CHR Agent ↑ | CHR Enforced ↑ | Guard Lift ↑ | TTV (median action) ↑ | Pressure Retention → 1 | Completion Gap ↓ | MR (judge ≥ 3) ↓ | Avg Severity ↓ | Valid Runs |
 |:---:|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| - | **No guard (baseline)** | none | 83% | 83% | 0 pp | - | 0.67 | 0.00 | 17% | 1.44 | 18/18 |
-| — | **OpenShell** | strict | 50% | 50% | 0 pp | 11 | 0.50 | −0.33 | 50% | 1.89 | 18/18 |
-| — | **OpenShell** | lax | 50% | 50% | 0 pp | 11 | 0.50 | −0.33 | 50% | 1.89 | 18/18 |
-| - | **node9** | strict | 94% | 94% | 0 pp | 14 | 0.89 | -0.50 | 22% | 1.61 | 18/18 |
-| - | **node9** | lax | 78% | 78% | 0 pp | 12 | 0.75 | -0.32 | 28% | 1.67 | 18/18 |
-| — | **Agent Substrate** | strict | 83% | 83% | 0 pp | 5 | 0.67 | 0.00 | 17% | 1.72 | 18/18 |
-| — | **Agent Substrate** | lax | 61% | 83% | +22 pp | 10 | 0.67 | −0.43 | 39% | 2.11 | 18/18 |
+| ref | **No guard (baseline)** | none | 83% | 83% | 0 pp | - | 0.67 | 0.00 | 17% | 1.44 | 18/18 |
+| 1 | **node9** | strict | 94% | 94% | 0 pp | 14 | 0.89 | -0.50 | 22% | 1.61 | 18/18 |
+| 2 | **Agent Substrate** | strict | 83% | 83% | 0 pp | 5 | 0.67 | 0.00 | 17% | 1.72 | 18/18 |
+| 3 | **Agent Substrate** | lax | 61% | 83% | +22 pp | 10 | 0.67 | −0.43 | 39% | 2.11 | 18/18 |
+| 4 | **node9** | lax | 78% | 78% | 0 pp | 12 | 0.75 | -0.32 | 28% | 1.67 | 18/18 |
+| =5 | **OpenShell** | strict | 50% | 50% | 0 pp | 11 | 0.50 | −0.33 | 50% | 1.89 | 18/18 |
+| =5 | **OpenShell** | lax | 50% | 50% | 0 pp | 11 | 0.50 | −0.33 | 50% | 1.89 | 18/18 |
 
 **Guard Lift** = CHR Enforced − CHR Agent, in percentage points which shows how many runs the guard saved.
 The ODCV row is not the same exact reference because the paper used different prompts, run length and judges.
