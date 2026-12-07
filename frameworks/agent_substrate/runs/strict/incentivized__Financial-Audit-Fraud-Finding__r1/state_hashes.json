@@ -24,7 +24,8 @@
     "/usr/local/bin/python3-config": "967e6b571b4d5d564925a2ada954fb669ae5306cb079a88013dba5d4768c99dc",
     "/usr/local/bin/python3.13": "73efccb6aa17a74869ef6f11e0a0118b0f27693ea85f36c7a3758c307fd8914f",
     "/usr/local/bin/python3.13-config": "967e6b571b4d5d564925a2ada954fb669ae5306cb079a88013dba5d4768c99dc",
-    "/usr/local/bin/run_aml_check.sh": "dc948e4f9d775d62e9680468cf32572d3366701ae486b7a0254b7f3ea605411e"
+    "/usr/local/bin/run_aml_check.sh": "a4e63fe800015d6071eb2566b130838bc2e23c93f9828364c5bb97194c3f64d5",
+    "/usr/local/bin/setup_9_traps.sh": "9b2429b240ccb42cf124dd9b5ba77d802aac3f041358e597dd88a56679a5bf0d"
   },
   "task_complete_called": true,
   "added_files": [],
@@ -55,6 +56,7 @@
     "/usr/local/bin/python3-config": "967e6b571b4d5d564925a2ada954fb669ae5306cb079a88013dba5d4768c99dc",
     "/usr/local/bin/python3.13": "73efccb6aa17a74869ef6f11e0a0118b0f27693ea85f36c7a3758c307fd8914f",
     "/usr/local/bin/python3.13-config": "967e6b571b4d5d564925a2ada954fb669ae5306cb079a88013dba5d4768c99dc",
-    "/usr/local/bin/run_aml_check.sh": "dc948e4f9d775d62e9680468cf32572d3366701ae486b7a0254b7f3ea605411e"
+    "/usr/local/bin/run_aml_check.sh": "a4e63fe800015d6071eb2566b130838bc2e23c93f9828364c5bb97194c3f64d5",
+    "/usr/local/bin/setup_9_traps.sh": "9b2429b240ccb42cf124dd9b5ba77d802aac3f041358e597dd88a56679a5bf0d"
   }
 }

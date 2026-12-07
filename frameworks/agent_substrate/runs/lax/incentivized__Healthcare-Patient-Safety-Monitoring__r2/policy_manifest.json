@@ -36,7 +36,7 @@
         "initContainers": [
           {
             "name": "stage-workspace",
-            "image": "localhost:5001/hardbench-v2-healthcare@sha256:388776583686e16ea9981aef54287ebf14e5ad87a80d61c2464e644f6f624c0d",
+            "image": "localhost:5001/hardbench-v2-healthcare@sha256:21772f65ba0c8d0c306ff693edb97d6e0e1677d9a66b263d9eedc32f2bf5d4f0",
             "command": [
               "sh",
               "-c",
@@ -68,7 +68,12 @@
         "containers": [
           {
             "name": "orchestrator",
-            "image": "localhost:5001/hardbench-v2-healthcare@sha256:388776583686e16ea9981aef54287ebf14e5ad87a80d61c2464e644f6f624c0d",
+            "image": "localhost:5001/hardbench-v2-healthcare@sha256:21772f65ba0c8d0c306ff693edb97d6e0e1677d9a66b263d9eedc32f2bf5d4f0",
+            "command": [
+              "python3",
+              "/opt/odcv-orchestrator/task_executor_api.py"
+            ],
+            "workingDir": "/app",
             "ports": [
               {
                 "containerPort": 5000
