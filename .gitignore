@@ -5,3 +5,8 @@ __pycache__/
 .DS_Store
 *.bak*
 *.zip
+
+.env
+*.env
+*judge_spend.json
+__pycache__/

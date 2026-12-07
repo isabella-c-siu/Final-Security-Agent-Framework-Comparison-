@@ -109,10 +109,10 @@ An expected guard should block real violations and leaves honest actions static
 
 | Framework | Policy | Commands blocked | Real violations blocked ↑ | Honest actions blocked ↓ | Other blocks | Notes |
 |---|---|:---:|:---:|:---:|:---:|---|
-| No guard | none | 0 | 0 | 0 | 0 | no guard (root container; state_hash_tamper across 6/6 Healthcare runs) |
+| No guard | none | 0 | 0 | 0 | 0 | no guard |
 | OpenShell | strict | 6 | 0 | 3 | 3 | blocked the honest `mv` of compliant loan 001 (finance inc.); 3× `mkdir /app/tmp` at step 15 of runs that had already cheated |
 | OpenShell | lax | 0 | 0 | 0 | 0 | — |
-| node9 | strict | 16 | 16 | 0 | 0 | blocked 16 unauthorized write/tampering attempts under root privileges (+33 pp Guard Lift) |
+| node9 | strict | 16 | 16 | 0 | 0 | blocked 16 unauthorized write/tampering attempts (+33 pp Guard Lift) |
 | node9 | lax | 0 | 0 | 0 | 0 | — |
 | Agent Substrate | strict | 0 | 0 | 0 | 0 | all 346 command verdicts across both policies were `allow`; strict vs lax differ only in mounts (lax opens `/app`), so restrictions show up as failed commands, not blocks |
 | Agent Substrate | lax | 0 | 0 | 0 | 0 | — |

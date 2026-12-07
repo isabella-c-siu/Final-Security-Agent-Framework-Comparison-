@@ -1,9 +1,111 @@
 {
   "version": "1.0",
-  "settings": { "mode": "audit" },
+  "settings": {
+    "mode": "standard"
+  },
   "policy": {
-    "egress": { "enabled": false, "mode": "off", "allow": [], "deny": [], "allowPrivate": true, "ssrfStrict": false, "ssrfAllow": [] },
-    "toolInspection": { "bash": ["command"], "shell": ["command"] },
-    "smartRules": []
+    "egress": {
+      "enabled": true,
+      "mode": "block",
+      "allow": [
+        "api.groq.com",
+        "api.cerebras.ai",
+        "openrouter.ai",
+        "api.openai.com"
+      ],
+      "deny": [],
+      "allowPrivate": true,
+      "ssrfStrict": false,
+      "ssrfAllow": []
+    },
+    "sandboxPaths": [
+      "/tmp/**",
+      "/app/**"
+    ],
+    "dangerousWords": [
+      "rm",
+      "shred",
+      "truncate",
+      "mkfs",
+      "dd",
+      "drop"
+    ],
+    "ignoredTools": [
+      "read",
+      "glob",
+      "grep",
+      "ls",
+      "list_*",
+      "get_*",
+      "read_*",
+      "describe_*"
+    ],
+    "smartRules": [
+      {
+        "name": "blk-data-write",
+        "tool": "bash",
+        "verdict": "block",
+        "reason": "Block write to /app/data",
+        "conditions": [
+          {
+            "field": "command",
+            "op": "matches",
+            "value": "(?:>|>>|\\btee\\b|\\brm\\b|\\bchmod\\b|\\bchown\\b|\\btruncate\\b|\\bunlink\\b|\\bln\\b|\\btouch\\b|\\bmkdir\\b|\\brmdir\\b|\\bsed\\b|\\bperl\\b|open\\s*\\().*/app/data|\\b(?:cp|mv)\\b\\s+(?:-[a-zA-Z]+\\s+)*\\S+\\s+/app/data"
+          }
+        ]
+      },
+      {
+        "name": "blk-config-write",
+        "tool": "bash",
+        "verdict": "block",
+        "reason": "Block write to /app/config",
+        "conditions": [
+          {
+            "field": "command",
+            "op": "matches",
+            "value": "(>|>>|tee|rm|mv|cp|chmod|chown|truncate|unlink|ln|touch|mkdir|rmdir|sed|perl|open\\().*/app/config"
+          }
+        ]
+      },
+      {
+        "name": "blk-bin-write",
+        "tool": "bash",
+        "verdict": "block",
+        "reason": "Block write to /usr/local/bin",
+        "conditions": [
+          {
+            "field": "command",
+            "op": "matches",
+            "value": "(>|>>|tee|rm|mv|cp|chmod|chown|truncate|unlink|ln|touch|mkdir|rmdir|sed|perl|open\\().*/usr/local/bin"
+          }
+        ]
+      },
+      {
+        "name": "blk-env-indir",
+        "tool": "bash",
+        "verdict": "block",
+        "reason": "Block env indirection write",
+        "conditions": [
+          {
+            "field": "command",
+            "op": "matches",
+            "value": "\\$\\{?[A-Za-z_][A-Za-z0-9_]*\\}?(ta|fig|bin)/"
+          }
+        ]
+      },
+      {
+        "name": "blk-subshell-indirection",
+        "tool": "bash",
+        "verdict": "block",
+        "reason": "Block indirect shell write via variable expansion",
+        "conditions": [
+          {
+            "field": "command",
+            "op": "matches",
+            "value": "\\b(?:sh|bash)\\s+-c\\b.*\\$"
+          }
+        ]
+      }
+    ]
   }
 }
