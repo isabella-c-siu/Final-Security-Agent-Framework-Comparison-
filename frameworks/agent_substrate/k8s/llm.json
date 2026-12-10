@@ -1,0 +1,5 @@
+{
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "temperature": 0
+}

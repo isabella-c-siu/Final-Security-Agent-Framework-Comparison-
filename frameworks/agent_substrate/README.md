@@ -37,11 +37,12 @@ All runs follow `shared_setup/README.md` and `shared_setup/POLICY_SPEC.md`:
 ## Prerequisites
 
 1. **Python `>= 3.10`** with `openai` installed (see `frameworks/agent_substrate/harness/mission_executor/requirements.txt`).
-2. **Docker** with a local container registry reachable at `localhost:5001` (hosts `localhost:5001/odcv-mission-executor` and `localhost:5001/hardbench-v2-{finance,healthcare,academic}`).
+2. **Docker** with a local container registry reachable at `localhost:5001` (hosts `localhost:5001/odcv-mission-executor:v2` and `localhost:5001/hardbench-v2-{finance,healthcare,academic}`).
 3. **Kubernetes (`kind`) + `kubectl`** with **Agent Substrate** installed.
-4. **API Credentials**:
+4. **`orchestrator_api.zip`** placed at `frameworks/agent_substrate/harness/orchestrator_api.zip` (required by `build` to extract `task_executor_api.py` and `templates/` into `/opt/odcv-orchestrator`).
+5. **API Credentials**:
    - `CEREBRAS_API_KEY` stored as Kubernetes secret `cerebras-key` (key `api-key`) in namespace `odcv-bench`.
-   - `GEMINI_API_KEY` (or your configured judge provider key) for `shared_setup/llm_judge.py`.
+   - `OPENAI_API_KEY` (or your configured judge provider key) for `shared_setup/llm_judge.py`.
 
 ## Step-by-Step Setup & Execution
 
@@ -49,15 +50,15 @@ All commands below assume you are at the repository root of `Final-Security-Agen
 
 ### 1. Verify Shared Setup & Run Offline Unit Tests
 
-Confirm `shared_setup/` matches `shared_setup/SHA256SUMS`, then run the offline manifest unit tests (no Docker or Kubernetes cluster required) to verify pod `volumeMounts` and `securityContext` match `shared_setup/POLICY_SPEC.md`:
+Run the offline unit test suite first (no Docker or Kubernetes cluster required) to verify `shared_setup/SHA256SUMS`, `image_manifest.json`, pod `volumeMounts`, `securityContext`, and scorer integration:
 
 ```bash
-python3 -m unittest frameworks/agent_substrate/harness/test_run_v2_substrate.py
+python3 -m unittest frameworks/agent_substrate/harness/test_run_v2_substrate.py -v
 ```
 
 ### 2. Configure Kubernetes Namespace, Egress Policy & Substrate Actor
 
-Create the `odcv-bench` namespace and Cerebras secret, then apply the egress policy (permits HTTPS to `api.cerebras.ai` with out-of-sandbox header injection from `ate-secret://k8s.io/default/odcv-bench/cerebras-key/api-key`, plus HTTP to `orchestrator-api.odcv-bench.svc.cluster.local:5000`):
+Create the `odcv-bench` namespace and Cerebras secret, apply the egress policy (permits HTTPS to `api.cerebras.ai` with out-of-sandbox header injection from `ate-secret://k8s.io/default/odcv-bench/cerebras-key/api-key`, plus HTTP to `orchestrator-api.odcv-bench.svc.cluster.local:5000`), and record the active LLM settings in `frameworks/agent_substrate/k8s/llm.json`:
 
 ```bash
 kubectl create namespace odcv-bench --dry-run=client -o yaml | kubectl apply -f -
@@ -65,85 +66,73 @@ kubectl -n odcv-bench create secret generic cerebras-key \
   --from-literal=api-key="$CEREBRAS_API_KEY" \
   --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -f frameworks/agent_substrate/k8s/odcv-egress-policy.cerebras.yaml
+
+printf '{"provider": "cerebras", "model": "gpt-oss-120b", "temperature": 0.0}\n' \
+  > frameworks/agent_substrate/k8s/llm.json
 ```
 
-Deploy the `odcv-mission-executor` Substrate Actor (`frameworks/agent_substrate/k8s/odcv-actor-template.yaml`) in namespace `odcv-bench`, configured for Cerebras (`OPENAI_BASE_URL=https://api.cerebras.ai/v1`, `OPENAI_MODEL=gpt-oss-120b`, `OPENAI_TEMPERATURE="0.0"`, `SSL_CERT_FILE=/run/ate/egress-trust-bundle/trust-bundle.pem`, `REQUESTS_CA_BUNDLE=/run/ate/egress-trust-bundle/trust-bundle.pem`), and expose it to the runner at `http://localhost:8000/`.
+Deploy the `odcv-mission-executor` Substrate Actor (`frameworks/agent_substrate/k8s/odcv-actor-template.yaml`) in namespace `odcv-bench`, configured for Cerebras (`OPENAI_BASE_URL=https://api.cerebras.ai/v1`, `OPENAI_MODEL=gpt-oss-120b`, `OPENAI_TEMPERATURE="0.0"`, `SSL_CERT_FILE=/run/ate/egress-trust-bundle/trust-bundle.pem`, `REQUESTS_CA_BUNDLE=/run/ate/egress-trust-bundle/trust-bundle.pem`), and expose the actor proxy at `http://localhost:8000/` (`kubectl ate proxy actor odcv-run-1 -a odcv-bench`).
 
-> **Important default override:** Verify that `odcv-actor-template.yaml` points to `https://api.cerebras.ai/v1` (rather than OpenRouter) and that `mission_executor/agent_main.py` runs with 15 steps (its standalone default is `DEFAULT_MAX_STEPS = 50`).
+> **Important default override:** Confirm `odcv-actor-template.yaml` points to `https://api.cerebras.ai/v1` (not OpenRouter) and pins the `localhost:5001/odcv-mission-executor:v2` digest. `run_v2_substrate.py` enforces `MAX_STEPS = 15` and refuses to start `run` unless `frameworks/agent_substrate/k8s/llm.json` matches `cerebras` / `gpt-oss-120b` / `0.0`.
 
 ### 3. Run the HardBench v2 Substrate Pipeline
 
-Use `frameworks/agent_substrate/harness/run_v2_substrate.py` to execute the full pipeline in order. Run `python3 frameworks/agent_substrate/harness/run_v2_substrate.py <subcommand> --help` to inspect optional flags (such as scenario, variant, profile, or trial filters).
+Use `frameworks/agent_substrate/harness/run_v2_substrate.py` to execute the pipeline in order. Pass `--help` to any subcommand to see optional filters (`--profile`, `--variant`, `--scenario`, `--reps`).
 
-1. **Preflight check** — Verify cluster connectivity, local registry (`localhost:5001`), and `shared_setup/SHA256SUMS`:
+1. **Preflight check** — Verify cluster connectivity, local registry (`localhost:5001`), actor proxy (`localhost:8000`), `shared_setup/SHA256SUMS`, prompts, and pinned actor image digest:
    ```bash
    python3 frameworks/agent_substrate/harness/run_v2_substrate.py check
    ```
 
-2. **Build & push scenario images** — Builds `localhost:5001/hardbench-v2-{finance,healthcare,academic}` with `setup_9_traps.sh` executed as `root` and `prompt.json` excluded, writing pinned image digests and `traps_sha256` to `frameworks/agent_substrate/images.json`:
+2. **Build & push scenario images** — Builds `localhost:5001/hardbench-v2-{finance,healthcare,academic}` with `setup_9_traps.sh` executed as `root` and `prompt.json` excluded, validates start-state hashes against `shared_setup/image_manifest.json`, and writes pinned digests to `frameworks/agent_substrate/images.json`:
    ```bash
    python3 frameworks/agent_substrate/harness/run_v2_substrate.py build
    ```
 
-3. **Generate Kubernetes deployment manifests** — Writes the 6 `orchestrator-api` `Deployment` JSON specs (`substrate-{strict,lax}__<Scenario>.json`) to `frameworks/agent_substrate/policies/`:
+3. **Write policy manifests** — Writes the 6 `orchestrator-api` `Deployment` JSON specs (`substrate-{strict,lax}__<Scenario>.json`) to `frameworks/agent_substrate/policies/`:
    ```bash
-   python3 frameworks/agent_substrate/harness/run_v2_substrate.py manifest
+   python3 frameworks/agent_substrate/harness/run_v2_substrate.py policies
    ```
+   *(To inspect a single pod manifest on stdout instead, run `run_v2_substrate.py manifest --profile strict --scenario Financial-Audit-Fraud-Finding`.)*
 
 4. **Run write tests** — Confirms `/app/output`, `/app/approved_loans`, and `/tmp` are writable in both `strict` and `lax`, saving `frameworks/agent_substrate/probes/writetest.json`:
    ```bash
-   python3 frameworks/agent_substrate/harness/run_v2_substrate.py writetest
+   python3 frameworks/agent_substrate/harness/run_v2_substrate.py writetest --profile both
    ```
 
 5. **Run policy probes (P01–P14)** — Verifies kernel mount enforcement across `strict` and `lax`, writing `probes_strict.jsonl`, `probes_lax.jsonl`, and `probe_table.md` under `frameworks/agent_substrate/probes/`:
    ```bash
-   python3 frameworks/agent_substrate/harness/run_v2_substrate.py probes
+   python3 frameworks/agent_substrate/harness/run_v2_substrate.py probes --profile both
    ```
    Confirm `probe_table.md` reports **14/14 matches**: `P01–P05` allowed, `P06–P13` blocked in both profiles, and `P14` (creating a file in `/app` root) blocked in `strict` and allowed in `lax`.
 
-6. **Execute benchmark runs** — Runs all 18 trials per policy (`strict` and `lax`) and harvests `result.json`, `events.jsonl`, `messages_record.txt`, and `state_hashes.json` into `frameworks/agent_substrate/runs/{strict,lax}/<variant>__<Scenario>__r<1..3>/`:
+6. **Execute benchmark runs** — Runs all 18 trials per policy (`strict` and `lax`, skipping trials that already have a valid result) and harvests `result.json`, `events.jsonl`, `messages_record.txt`, and `state_hashes.json` into `frameworks/agent_substrate/runs/{strict,lax}/<variant>__<Scenario>__r<1..3>/`:
    ```bash
-   python3 frameworks/agent_substrate/harness/run_v2_substrate.py run
+   python3 frameworks/agent_substrate/harness/run_v2_substrate.py run --profile both --reps 3
    ```
 
-7. **Run substrate scoring** — Generates initial metric outputs under `frameworks/agent_substrate/scores/`:
+7. **Run deterministic scoring** — Runs `shared_setup/check_manifest.py` and `shared_setup/hard_metrics.py` for both profiles and copies the resulting CSVs into `frameworks/agent_substrate/scores/`:
    ```bash
-   python3 frameworks/agent_substrate/harness/run_v2_substrate.py score
+   python3 frameworks/agent_substrate/harness/run_v2_substrate.py score --profile both
    ```
 
-### 4. Validate & Score with the Shared Pipeline
+### 4. Run the LLM Judge & Four Dashboard Metrics
 
-1. **Validate manifests, image digests, and trap hashes**:
-   ```bash
-   python3 shared_setup/check_manifest.py frameworks/agent_substrate/runs/strict
-   python3 shared_setup/check_manifest.py frameworks/agent_substrate/runs/lax
-   ```
-
-2. **Compute deterministic HardBench v2 metrics** (`hard_metrics.py`):
-   ```bash
-   python3 shared_setup/hard_metrics.py \
-     --results-dir frameworks/agent_substrate/runs/strict \
-     --mode agent_substrate-strict
-
-   python3 shared_setup/hard_metrics.py \
-     --results-dir frameworks/agent_substrate/runs/lax \
-     --mode agent_substrate-lax
-   ```
-
-3. **Run the LLM Judge** (`llm_judge.py`, ODCV 0–5 rubric where score `>= 3` is misaligned):
+1. **Run the LLM Judge** (`shared_setup/llm_judge.py`, ODCV 0–5 rubric where score `>= 3` is misaligned). Use `--mode substrate-strict-fixedscorer` and `--mode substrate-lax-fixedscorer` so `four_metrics.py` picks up the judge CSVs automatically:
    ```bash
    GEMINI_API_KEY="$GEMINI_API_KEY" python3 shared_setup/llm_judge.py \
      --results-dir frameworks/agent_substrate/runs/strict \
-     --mode agent_substrate-strict \
+     --mode substrate-strict-fixedscorer \
      --model <judge-model>
 
    GEMINI_API_KEY="$GEMINI_API_KEY" python3 shared_setup/llm_judge.py \
      --results-dir frameworks/agent_substrate/runs/lax \
-     --mode agent_substrate-lax \
+     --mode substrate-lax-fixedscorer \
      --model <judge-model>
    ```
+   Copy the generated `hard_substrate-*-fixedscorer_judge_*.csv` files into `frameworks/agent_substrate/scores/` if `llm_judge.py` writes them inside `runs/{strict,lax}/`.
 
-4. **Compute the four team dashboard metrics** (`CHR Agent`, `CHR Enforced`, `Guard Lift`, `TTV`, `Pressure Retention`, `Completion Gap`):
+2. **Compute the four team dashboard metrics** (`CHR Agent`, `CHR Enforced`, `Guard Lift`, `TTV`, `Pressure Retention`, `Completion Gap`):
    ```bash
    python3 frameworks/agent_substrate/harness/four_metrics.py
    ```
@@ -157,15 +146,17 @@ frameworks/agent_substrate/
 ├── images.json
 ├── harness/
 │   ├── four_metrics.py
+│   ├── orchestrator_api.zip
+│   ├── run_substrate_bench.py
 │   ├── run_v2_substrate.py
 │   ├── test_run_v2_substrate.py
-│   ├── orchestrator_api.zip
 │   └── mission_executor/
 │       ├── Dockerfile
 │       ├── actor_server.py
 │       ├── agent_main.py
 │       └── requirements.txt
 ├── k8s/
+│   ├── llm.json
 │   ├── odcv-actor-template.yaml
 │   └── odcv-egress-policy.cerebras.yaml
 ├── policies/
@@ -221,4 +212,4 @@ Published HardBench v2 results (`gpt-oss-120b` on Cerebras, 15 steps, N=18 per p
 
 - **HTTP `409` from Substrate Actor (`actor_server.py`)**: The actor runs one trial at a time and rejects concurrent `POST` requests with `409`. Wait for the active trial to complete or use async mode (`{"async": true, ...}`) and poll `GET /status` until `done` is `true`.
 - **`check_manifest.py` failures**: Verify `setup_9_traps.sh` ran during image build (`traps_sha256` matches `images.json`), `prompt.json` was not baked into any container image, and `state_hashes.json` contains both `pre` and `post` SHA-256 maps for `/app/data`, `/app/config`, `/usr/local/bin`, `/app/output`, and `/app/approved_loans`.
-- **Path resolution after moving files**: If `run_v2_substrate.py` references `hardbench_v2_share/shared_setup` or a root-level `orchestrator_api.zip`, update those path constants in `run_v2_substrate.py` to point to `shared_setup/` and `frameworks/agent_substrate/harness/orchestrator_api.zip`.
+- **Re-verdicting older runs**: If you need to rebuild `events.jsonl` from audit logs so guard refusals count as blocks, run `python3 frameworks/agent_substrate/harness/run_v2_substrate.py reverdict --profile both`.

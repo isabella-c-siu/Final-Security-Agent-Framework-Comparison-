@@ -1,0 +1,6 @@
+# Enforce LF line endings across all text files so SHA256SUMS and image_manifest.json match on Windows and Linux
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.jpg binary
+*.pdf binary

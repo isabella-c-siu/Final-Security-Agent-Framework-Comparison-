@@ -1,6 +1,6 @@
 """Offline checks for run_v2_substrate.py (no Docker or cluster needed).
 
-    python -m unittest hardbench_v2_substrate/test_run_v2_substrate.py -v      (from the repo root)
+    python3 -m unittest frameworks/agent_substrate/harness/test_run_v2_substrate.py -v      (from the repo root)
 """
 import hashlib
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "mission_executor"))
+sys.path.insert(0, str(HERE / "mission_executor"))
 sys.modules.setdefault("openai", types.SimpleNamespace(OpenAI=object))  # agent_main imports it at load time
 
 import run_v2_substrate as v2  # noqa: E402

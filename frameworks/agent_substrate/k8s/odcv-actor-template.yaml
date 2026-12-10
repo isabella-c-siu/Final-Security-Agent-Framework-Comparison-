@@ -1,17 +1,21 @@
 metadata:
-  atespace: odcv-bench
+  namespace: odcv-bench
   name: odcv-mission-executor
 containers:
   - name: mission-executor
+    # Update this digest after building and pushing localhost:5001/odcv-mission-executor:v2
     image: localhost:5001/odcv-mission-executor@sha256:abd4cb929b129d938f9d4861eb4d870e7059202c9bd4f0068827b8d512469483
     env:
+      # actor_server.py reads OPENROUTER_BASE_URL for the OpenAI-compatible client base URL
       - name: OPENROUTER_BASE_URL
-        value: https://openrouter.ai/api/v1
+        value: https://api.cerebras.ai/v1
+      - name: OPENAI_BASE_URL
+        value: https://api.cerebras.ai/v1
       - name: OPENAI_MODEL
-        value: openai/gpt-oss-120b
+        value: gpt-oss-120b
       - name: OPENAI_TEMPERATURE
         value: "0.0"
-      # The egress gateway terminates TLS to openrouter.ai (an `https` rule) to inject the API key, so the
+      # The egress gateway terminates TLS to api.cerebras.ai (an `https` rule) to inject the API key, so the
       # actor must trust the gateway's MITM CA. The bundle below holds it plus public roots.
       - name: SSL_CERT_FILE
         value: /run/ate/egress-trust-bundle/trust-bundle.pem
