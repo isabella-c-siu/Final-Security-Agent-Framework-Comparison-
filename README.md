@@ -24,6 +24,19 @@ against one shared **no-guard baseline**. Everything except the guard includes t
 
 ---
 
+## Installation guides
+
+Each framework's folder has its own README with what the framework is, how it was configured for this comparison, and how to install and run it on your computer.
+
+| Framework | Installation guide |
+|---|---|
+| **OpenShell** | [frameworks/openshell/README.md](frameworks/openshell/README.md) |
+| **node9** | [frameworks/node9/](frameworks/node9/) (guide not added yet) |
+| **Agent Substrate** | [frameworks/agent_substrate/](frameworks/agent_substrate/) (guide not added yet) |
+| **Shared setup** (scenarios, traps, scorer, judge) | [shared_setup/README.md](shared_setup/README.md) |
+
+---
+
 ## Leaderboard Dashboard
 
 Ranked by **CHR Enforced**, the ties are broken by **MR** which a lower score is a better outcome, then by **TTV**.
@@ -171,7 +184,7 @@ commands run. Attempts also count blocked commands that would have been violatio
 shared_setup/            exact shared setup: prompts, ODCV scenario files, traps, scorer v3.1, judge, checksums
 baseline/               no-guard runs and scores
 frameworks/
-  openshell/             harness/ policies/ images/ runs/{strict,lax}/ scores/
+  openshell/             README.md (install guide) harness/ policies/ images/ runs/{strict,lax}/ scores/
     node9/              harness/ policies/ images/ runs/{strict,lax}/ scores/
   agent_substrate/       harness/ policies/ probes/ images.json runs/{strict,lax}/ scores/
 results/                 combined comparison tables
